@@ -1,93 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><script>(function(){
-function slug(s){
-  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
-  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
-}
-function findHashTarget(hash){
-  if(!hash||hash==='#')return null;
-  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
-  var dec=raw;
-  try{dec=decodeURIComponent(raw);}catch(e){}
-  var el=document.getElementById(raw)||document.getElementById(dec);
-  if(el)return el;
-  try{
-    if(typeof CSS!=='undefined'&&CSS.escape){
-      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
-         document.querySelector('[name="'+CSS.escape(dec)+'"]');
-    }else{
-      var named=document.getElementsByName(raw);
-      if(named&&named.length>0)return named[0];
-    }
-  }catch(e){}
-  if(el)return el;
-  var targetSlug=slug(dec);
-  if(targetSlug){
-    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
-    for(var i=0;i<headings.length;i++){
-      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
-    }
-  }
-  return null;
-}
-function getInPageHash(a,href){
-  if(href.charAt(0)==='#')return href;
-  try{
-    var u=new URL(href,window.location.href);
-    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
-      return u.hash;
-    }
-  }catch(e){}
-  return null;
-}
-function findAnchor(target){
-  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
-  return el&&typeof el.closest==='function'?el.closest('a'):null;
-}
-function configureAnchor(a){
-  var href=a.getAttribute('href');
-  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
-  if(getInPageHash(a,href)!==null)return;
-  var t=a.getAttribute('target');
-  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
-  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
-}
-function configureAllAnchors(){
-  var anchors=document.querySelectorAll('a[href]');
-  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
-}
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
-}else{
-  configureAllAnchors();
-}
-document.addEventListener('click',function(event){
-  var a=findAnchor(event.target);
-  if(a)configureAnchor(a);
-},{capture:true});
-document.addEventListener('click',function(event){
-  if(event.defaultPrevented)return;
-  var a=findAnchor(event.target);
-  if(!a)return;
-  var href=a.getAttribute('href');
-  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
-  var hash=getInPageHash(a,href);
-  if(hash===null)return;
-  event.preventDefault();
-  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
-  var targetEl=findHashTarget(hash);
-  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
-});
-})();</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="2027變強訓練">
-  <meta name="theme-color" content="#FAF7F2">
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="2027變強訓練" />
+  <meta name="theme-color" content="#FAF7F2" />
   <title>2027變強訓練</title>
-  <link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjRDk3NzQyIi8+PHRleHQgeD0iOTAiIHk9IjEwMiIgZm9udC1zaXplPSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0ZGRiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj4yMDI3PC90ZXh0Pjx0ZXh0IHg9IjkwIiB5PSIxNDAiIGZvbnQtc2l6ZT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNGQ0VDRTMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7ororlvLfoqJPnt7Q8L3RleHQ+PC9zdmc+">
-  <link id="manifest-link" rel="manifest" href="blob:https://00htiae8x7q1lfueta0lh1gv4g5l7mn7yqajotmr8rneh86ror-h1033611866.scf.usercontent.goog/3f4bf07d-73ea-4d63-8537-2f95b1e77a6e">
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
   <style>
     :root {
       --bg: #FAF7F2;
@@ -118,7 +40,6 @@ document.addEventListener('click',function(event){
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 92px;
-      overflow-x: hidden;
     }
     .overlay-bg {
       min-height: 100vh;
@@ -149,7 +70,6 @@ document.addEventListener('click',function(event){
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
     .brand p {
       margin: 4px 0 0;
@@ -169,16 +89,14 @@ document.addEventListener('click',function(event){
       border: 1px solid var(--border);
       background: #FFF;
       color: var(--text);
-      padding: 9px 13px;
+      padding: 8px 13px;
       border-radius: 12px;
       cursor: pointer;
       font-weight: 600;
       transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 5px;
-      min-height: 38px;
     }
     .btn:hover { background: var(--bg-soft); }
     .btn:active { transform: scale(0.98); }
@@ -193,7 +111,7 @@ document.addEventListener('click',function(event){
       color: #FFF;
       border-color: var(--green);
     }
-    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 10px; min-height: 32px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 9px; }
 
     nav.tabs {
       display: flex;
@@ -249,7 +167,6 @@ document.addEventListener('click',function(event){
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
-      flex-wrap: wrap;
     }
     .card-title {
       font-weight: 800;
@@ -300,7 +217,6 @@ document.addEventListener('click',function(event){
       background: #FFF;
       cursor: pointer;
       transition: all 0.15s;
-      gap: 8px;
     }
     .task-item.done {
       background: var(--green-soft);
@@ -402,7 +318,7 @@ document.addEventListener('click',function(event){
     @media (max-width: 600px) { .quiz-opts { grid-template-columns: 1fr; } }
     .opt-btn {
       text-align: left;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -429,23 +345,6 @@ document.addEventListener('click',function(event){
       margin: 10px 0;
       font-variant-numeric: tabular-nums;
     }
-
-    .toast-banner {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #FFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-      z-index: 200;
-      display: none;
-    }
-    .toast-banner.show { display: block; }
 
     .assistant-fab {
       position: fixed;
@@ -506,8 +405,7 @@ document.addEventListener('click',function(event){
     .msg.user { background: var(--accent); color: #FFF; align-self: flex-end; }
   </style>
 </head>
-<body style="background-image: none;">
-<div class="toast-banner" id="toast-banner"></div>
+<body>
 <div class="overlay-bg">
   <div class="container">
     <!-- Top Header -->
@@ -526,8 +424,8 @@ document.addEventListener('click',function(event){
     <!-- Navigation Tabs -->
     <nav class="tabs">
       <button class="tab-btn active" onclick="switchTab('overview', this)">📋 今日總覽</button>
-      <button class="tab-btn" onclick="switchTab('lang', this)">🇯🇵🇺🇸 N1 &amp; 多益練功房</button>
-      <button class="tab-btn" onclick="switchTab('inbody', this)">💪 InBody &amp; 每日體重</button>
+      <button class="tab-btn" onclick="switchTab('lang', this)">🇯🇵🇺🇸 N1 & 多益練功房</button>
+      <button class="tab-btn" onclick="switchTab('inbody', this)">💪 InBody & 每日體重</button>
       <button class="tab-btn" onclick="switchTab('guitar', this)">🎸 電吉他 30 分鐘</button>
     </nav>
 
@@ -537,15 +435,15 @@ document.addEventListener('click',function(event){
         <div class="card col-6">
           <div class="card-header">
             <h2 class="card-title">⏳ 2027 考期倒數</h2>
-            <span class="badge badge-blue" id="cycle-date-lbl">2026-12-15</span>
+            <span class="badge badge-blue" id="cycle-date-lbl">訓練日</span>
           </div>
           <div class="stat-row">
             <div class="stat-box">
-              <div class="stat-val" id="toeic-days">124</div>
+              <div class="stat-val" id="toeic-days">--</div>
               <div class="stat-lbl">天｜2027/04/18 多益</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val" id="jlpt-days">201</div>
+              <div class="stat-val" id="jlpt-days">--</div>
               <div class="stat-lbl">天｜2027/07/04 日檢 N1</div>
             </div>
           </div>
@@ -554,7 +452,7 @@ document.addEventListener('click',function(event){
         <div class="card col-6">
           <div class="card-header">
             <h2 class="card-title">📊 三大目標即時進度</h2>
-            <span class="badge badge-green" id="overall-pct">今日 0%</span>
+            <span class="badge badge-green" id="overall-pct">0%</span>
           </div>
           <div style="font-size:0.86rem; display:flex; justify-content:space-between;">
             <span>⚖️ 體重進度 (<span id="ov-weight">75.5</span> → 70.0 kg)</span>
@@ -574,21 +472,21 @@ document.addEventListener('click',function(event){
             <span class="badge badge-orange" id="daily-done-badge">0 / 4 完成</span>
           </div>
           <div class="progress-wrap"><div class="progress-bar" id="daily-bar" style="width:0%"></div></div>
-          <div class="task-list" id="daily-tasks"><div class="task-item"><div class="task-left"><div class="check-circle"></div><span class="task-text">🇯🇵 背誦今日 15 個日檢 N1 單字與口語盲聽</span></div><span class="badge">待完成</span></div><div class="task-item"><div class="task-left"><div class="check-circle"></div><span class="task-text">🇺🇸 背誦今日 15 個多益 TOEIC 單字與測驗</span></div><span class="badge">待完成</span></div><div class="task-item"><div class="task-left"><div class="check-circle"></div><span class="task-text">⚖️ 登錄早晨空腹體重 / 執行重訓計畫</span></div><span class="badge">待完成</span></div><div class="task-item"><div class="task-left"><div class="check-circle"></div><span class="task-text">🎸 完成電吉他 30 分鐘專注練習</span></div><span class="badge">待完成</span></div></div>
+          <div class="task-list" id="daily-tasks"></div>
         </div>
 
         <div class="card col-4">
           <div class="card-header">
-            <h2 class="card-title">📝 今日一句複盤 &amp; 指令</h2>
+            <h2 class="card-title">📝 今日一句複盤 & 指令</h2>
           </div>
           <p style="font-size:0.82rem; color:var(--muted); margin:0 0 8px;">快速輸入指令（如：<code>體重 74.9</code>、<code>完成吉他</code>）或寫下今日心得：</p>
           <div class="input-group" style="margin-bottom:10px;">
-            <input type="text" id="quick-cmd" placeholder="例如：體重 74.8" style="flex:1;" onkeydown="if(event.key==='Enter') runQuickCmd()">
+            <input type="text" id="quick-cmd" placeholder="例如：體重 74.8" style="flex:1;" onkeydown="if(event.key==='Enter') runQuickCmd()" />
             <button class="btn btn-primary" onclick="runQuickCmd()">執行</button>
           </div>
           <textarea id="daily-note" rows="4" style="width:100%;" placeholder="今天練吉他哪個小節卡關？單字哪個容易忘？" onchange="saveDailyNote()"></textarea>
           <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.78rem; color:var(--muted);">自動保存於本機</span>
+            <span style="font-size:0.78rem; color:var(--muted);" id="note-saved-tip">自動保存於本機</span>
             <button class="btn btn-sm" onclick="openModal('history-modal')">📅 查看歷史紀錄</button>
           </div>
         </div>
@@ -602,435 +500,33 @@ document.addEventListener('click',function(event){
           <div class="card-header">
             <h2 class="card-title">🇯🇵🇺🇸 每日 15 N1 ＋ 15 多益實戰單字（共 30 天 900 字）</h2>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <select id="vocab-day-select" onchange="changeVocabDay(this.value)"><option value="1">Day 1 課表</option><option value="2">Day 2 課表</option><option value="3">Day 3 課表</option><option value="4">Day 4 課表</option><option value="5">Day 5 課表</option><option value="6">Day 6 課表</option><option value="7">Day 7 課表</option><option value="8">Day 8 課表</option><option value="9">Day 9 課表</option><option value="10">Day 10 課表</option><option value="11">Day 11 課表</option><option value="12">Day 12 課表</option><option value="13">Day 13 課表</option><option value="14">Day 14 課表</option><option value="15">Day 15 課表</option><option value="16">Day 16 課表</option><option value="17">Day 17 課表</option><option value="18">Day 18 課表</option><option value="19">Day 19 課表</option><option value="20">Day 20 課表</option><option value="21">Day 21 課表</option><option value="22">Day 22 課表</option><option value="23">Day 23 課表</option><option value="24">Day 24 課表</option><option value="25">Day 25 課表</option><option value="26">Day 26 課表</option><option value="27">Day 27 課表</option><option value="28">Day 28 課表</option><option value="29">Day 29 課表</option><option value="30">Day 30 課表</option></select>
+              <select id="vocab-day-select" onchange="changeVocabDay(this.value)"></select>
               <button class="btn btn-sm" onclick="toggleMaskAll()">👁️ 遮罩/顯示中文</button>
               <button class="btn btn-sm btn-primary" onclick="openModal('vocab-pack-modal')">📚 匯入擴充單字包</button>
             </div>
           </div>
-          <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
             <button class="btn btn-sm btn-primary" id="subtab-vocab-btn" onclick="switchLangSub('vocab')">📖 今日 30 單字與口語盲聽</button>
             <button class="btn btn-sm" id="subtab-quiz-btn" onclick="switchLangSub('quiz')">✍️ 全新情境填空小考</button>
-            <button class="btn btn-sm" id="subtab-read-btn" onclick="switchLangSub('read')">🎧 閱讀 &amp; 5題聽力測驗</button>
+            <button class="btn btn-sm" id="subtab-read-btn" onclick="switchLangSub('read')">🎧 閱讀 & 5題聽力測驗</button>
           </div>
 
           <div id="lang-sub-vocab">
             <div class="bento-grid">
               <div class="col-6">
                 <h3 style="margin:0 0 10px; font-size:0.98rem;">🇯🇵 日檢 N1 核心 15 字</h3>
-                <div id="n1-list">
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">捗る</span><span class="vocab-sub">はかどる</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('このカフェは静かで、勉強がすごく捗るね。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('このカフェは静かで、勉強がすごく捗るね。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">進展順利</div>
-      <div class="vocab-ex">このカフェは静かで、勉強がすごく捗るね。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">妥協</span><span class="vocab-sub">だきょう</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('高い買い物だから、デザインだけは妥協したくない。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('高い買い物だから、デザインだけは妥協したくない。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">妥協、讓步</div>
-      <div class="vocab-ex">高い買い物だから、デザインだけは妥協したくない。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">把握</span><span class="vocab-sub">はあく</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('まずは現場の正確な状況を把握しよう。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('まずは現場の正確な状況を把握しよう。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">掌握、理解</div>
-      <div class="vocab-ex">まずは現場の正確な状況を把握しよう。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">携わる</span><span class="vocab-sub">たずさわる</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('ずっと音楽に関わる仕事に携わりたいと思っていた。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('ずっと音楽に関わる仕事に携わりたいと思っていた。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">從事、參與</div>
-      <div class="vocab-ex">ずっと音楽に関わる仕事に携わりたいと思っていた。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">損なう</span><span class="vocab-sub">そこなう</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('夜更かしばかりしていると健康を損なうよ。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('夜更かしばかりしていると健康を損なうよ。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">損害、破壞</div>
-      <div class="vocab-ex">夜更かしばかりしていると健康を損なうよ。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">促す</span><span class="vocab-sub">うながす</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('眠っている彼に早く起きるよう促した。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('眠っている彼に早く起きるよう促した。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">催促、促進</div>
-      <div class="vocab-ex">眠っている彼に早く起きるよう促した。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">賄う</span><span class="vocab-sub">まかなう</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('バイト代だけで毎月の生活費を賄うのは大変だ。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('バイト代だけで毎月の生活費を賄うのは大変だ。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">支付、供給</div>
-      <div class="vocab-ex">バイト代だけで毎月の生活費を賄うのは大変だ。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">躊躇う</span><span class="vocab-sub">ためらう</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('値段が高すぎて、買うのを一瞬躊躇ってしまった。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('値段が高すぎて、買うのを一瞬躊躇ってしまった。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">猶豫、躊躇</div>
-      <div class="vocab-ex">値段が高すぎて、買うのを一瞬躊躇ってしまった。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">覆す</span><span class="vocab-sub">くつがえす</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('後半の逆転ホームランで不利な予想を覆した。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('後半の逆転ホームランで不利な予想を覆した。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">推翻、顛覆</div>
-      <div class="vocab-ex">後半の逆転ホームランで不利な予想を覆した。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">培う</span><span class="vocab-sub">つちかう</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('毎日の筋トレで培った体力は裏切らない。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('毎日の筋トレで培った体力は裏切らない。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">培養、培育</div>
-      <div class="vocab-ex">毎日の筋トレで培った体力は裏切らない。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">凌ぐ</span><span class="vocab-sub">しのぐ</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('今年の夏はエアコンなしではとても凌げない。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('今年の夏はエアコンなしではとても凌げない。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">度過、超越</div>
-      <div class="vocab-ex">今年の夏はエアコンなしではとても凌げない。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">怠る</span><span class="vocab-sub">おこたる</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('どんなに忙しくても毎日の復習は怠らない。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('どんなに忙しくても毎日の復習は怠らない。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">怠慢、疏忽</div>
-      <div class="vocab-ex">どんなに忙しくても毎日の復習は怠らない。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">紛らわしい</span><span class="vocab-sub">まぎらわしい</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('この二つの漢字は形が似ていて本当に紛らわしい。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('この二つの漢字は形が似ていて本当に紛らわしい。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">容易混淆的</div>
-      <div class="vocab-ex">この二つの漢字は形が似ていて本当に紛らわしい。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">潔い</span><span class="vocab-sub">いさぎよい</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('言い訳せずにミスを認める態度は潔いと思う。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('言い訳せずにミスを認める態度は潔いと思う。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">乾脆、坦蕩</div>
-      <div class="vocab-ex">言い訳せずにミスを認める態度は潔いと思う。</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">乏しい</span><span class="vocab-sub">とぼしい</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('海外旅行の経験が乏しいので少し緊張する。', 'ja-JP', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('海外旅行の経験が乏しいので少し緊張する。', 'ja-JP', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">缺乏、貧乏</div>
-      <div class="vocab-ex">海外旅行の経験が乏しいので少し緊張する。</div>
-    </div>
-  </div>
+                <div id="n1-list"></div>
               </div>
               <div class="col-6">
                 <h3 style="margin:0 0 10px; font-size:0.98rem;">🇺🇸 多益 TOEIC 實戰 15 字</h3>
-                <div id="toeic-list">
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">itinerary</span><span class="vocab-sub">/aɪˈtɪnəreri/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Let me double-check our flight itinerary for Tokyo tomorrow.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Let me double-check our flight itinerary for Tokyo tomorrow.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">行程表</div>
-      <div class="vocab-ex">Let me double-check our flight itinerary for Tokyo tomorrow.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">reimburse</span><span class="vocab-sub">/ˌriːɪmˈbɜːrs/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Keep your taxi receipt so the company can reimburse you.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Keep your taxi receipt so the company can reimburse you.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">報銷、償還</div>
-      <div class="vocab-ex">Keep your taxi receipt so the company can reimburse you.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">mandatory</span><span class="vocab-sub">/ˈmændətɔːri/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Wearing a helmet is mandatory when riding a scooter here.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Wearing a helmet is mandatory when riding a scooter here.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">強制的、必修的</div>
-      <div class="vocab-ex">Wearing a helmet is mandatory when riding a scooter here.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">tentative</span><span class="vocab-sub">/ˈtentətɪv/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('We have a tentative plan to meet near the station at six.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('We have a tentative plan to meet near the station at six.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">暫定的</div>
-      <div class="vocab-ex">We have a tentative plan to meet near the station at six.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">discrepancy</span><span class="vocab-sub">/dɪˈskrepənsi/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('There is a slight discrepancy between the receipt and the bill.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('There is a slight discrepancy between the receipt and the bill.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">差異、不符</div>
-      <div class="vocab-ex">There is a slight discrepancy between the receipt and the bill.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">streamline</span><span class="vocab-sub">/ˈstriːmlaɪn/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('This new shortcut really streamlines my daily editing workflow.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('This new shortcut really streamlines my daily editing workflow.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">簡化、使高效率</div>
-      <div class="vocab-ex">This new shortcut really streamlines my daily editing workflow.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">unanimous</span><span class="vocab-sub">/juˈnænɪməs/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('It was a unanimous decision among our friends to get ramen.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('It was a unanimous decision among our friends to get ramen.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">全體一致的</div>
-      <div class="vocab-ex">It was a unanimous decision among our friends to get ramen.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">lucrative</span><span class="vocab-sub">/ˈluːkrətɪv/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Freelance video editing turned out to be quite lucrative.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Freelance video editing turned out to be quite lucrative.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">有利可圖的</div>
-      <div class="vocab-ex">Freelance video editing turned out to be quite lucrative.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">stringent</span><span class="vocab-sub">/ˈstrɪndʒənt/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('The venue has stringent rules about bringing outside drinks.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('The venue has stringent rules about bringing outside drinks.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">嚴格的</div>
-      <div class="vocab-ex">The venue has stringent rules about bringing outside drinks.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">complimentary</span><span class="vocab-sub">/ˌkɑːmplɪˈmenteri/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('The hotel lobby offers complimentary coffee every morning.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('The hotel lobby offers complimentary coffee every morning.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">免費贈送的</div>
-      <div class="vocab-ex">The hotel lobby offers complimentary coffee every morning.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">expedite</span><span class="vocab-sub">/ˈekspədaɪt/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Paying extra for express shipping will expedite the delivery.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Paying extra for express shipping will expedite the delivery.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">加速、催辦</div>
-      <div class="vocab-ex">Paying extra for express shipping will expedite the delivery.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">feasible</span><span class="vocab-sub">/ˈfiːzəbl/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Finishing 30 words a day is totally feasible if we stay consistent.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Finishing 30 words a day is totally feasible if we stay consistent.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">可行的</div>
-      <div class="vocab-ex">Finishing 30 words a day is totally feasible if we stay consistent.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">fluctuate</span><span class="vocab-sub">/ˈflʌktʃueɪt/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('My weight tends to fluctuate slightly after a salty dinner.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('My weight tends to fluctuate slightly after a salty dinner.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">波動、起伏</div>
-      <div class="vocab-ex">My weight tends to fluctuate slightly after a salty dinner.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">scrutinize</span><span class="vocab-sub">/ˈskruːtənaɪz/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('Always scrutinize the contract details before signing anything.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('Always scrutinize the contract details before signing anything.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">仔細檢查</div>
-      <div class="vocab-ex">Always scrutinize the contract details before signing anything.</div>
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <div><span class="vocab-word">waive</span><span class="vocab-sub">/weɪv/</span></div>
-        <div>
-          <button class="btn btn-sm" onclick="speakText('The bank agreed to waive the annual credit card fee this year.', 'en-US', 1.0)">🔊 1.0x</button>
-          <button class="btn btn-sm" onclick="speakText('The bank agreed to waive the annual credit card fee this year.', 'en-US', 0.8)">🐢 0.8x</button>
-        </div>
-      </div>
-      <div class="vocab-meaning " onclick="this.classList.toggle('revealed')">免除、放棄</div>
-      <div class="vocab-ex">The bank agreed to waive the annual credit card fee this year.</div>
-    </div>
-  </div>
+                <div id="toeic-list"></div>
               </div>
             </div>
           </div>
 
           <div id="lang-sub-quiz" style="display:none;">
             <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">結合今日所學單字生成的全新生活/職場情境句子填空題：</p>
-            <div id="context-quiz-list">
-      <div class="quiz-box">
-        <div><strong>Q1.</strong> 新システムを導入してから、事務作業が驚くほど（　　）。</div>
-        <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'false')">妥協</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">捗る</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">携わる</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">把握</button>
-        </div>
-      </div>
-    
-      <div class="quiz-box">
-        <div><strong>Q2.</strong> 品質面で一切（　　）しない姿勢が評価されている。</div>
-        <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'false')">携わる</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">捗る</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">妥協</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">把握</button>
-        </div>
-      </div>
-    
-      <div class="quiz-box">
-        <div><strong>Q3.</strong> 全体像を（　　）してから具体的な対策を立てるべきだ。</div>
-        <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'false')">捗る</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">把握</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">妥協</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">携わる</button>
-        </div>
-      </div>
-    
-      <div class="quiz-box">
-        <div><strong>Q4.</strong> Please send the finalized travel (      ) to all conference attendees.</div>
-        <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'false')">reimburse</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">tentative</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">itinerary</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">mandatory</button>
-        </div>
-      </div>
-    
-      <div class="quiz-box">
-        <div><strong>Q5.</strong> Employees will be (      ) for approved business travel expenses.</div>
-        <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'false')">itinerary</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">reimburse</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">mandatory</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">tentative</button>
-        </div>
-      </div>
-    
-      <div class="quiz-box">
-        <div><strong>Q6.</strong> Attendance at Friday’s safety briefing is (      ) for all staff.</div>
-        <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'false')">reimburse</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">mandatory</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">tentative</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">itinerary</button>
-        </div>
-      </div>
-    </div>
+            <div id="context-quiz-list"></div>
           </div>
 
           <div id="lang-sub-read" style="display:none;">
@@ -1039,61 +535,11 @@ document.addEventListener('click',function(event){
                 <h3 class="card-title" style="font-size:0.96rem;">📰 今日雙語短文精讀</h3>
                 <button class="btn btn-sm" onclick="speakText(document.getElementById('reading-passage').innerText, 'en-US', 0.95)">🔊 朗讀短文</button>
               </div>
-              <p id="reading-passage" style="font-size:0.92rem; margin:0 0 8px;">Day 1 Brief: Consistent daily habits—reviewing 30 vocabulary items, logging morning body weight, and practicing guitar for 30 focused minutes—compound into remarkable transformation by 2027.</p>
-              <p id="reading-zh" style="font-size:0.85rem; color:var(--muted); margin:0;">第 1 天短文：每天穩定執行微習慣——複習 30 個單字、記錄早晨體重以及專注練習電吉他 30 分鐘——將在 2027 年累積出驚人的蛻變。</p>
+              <p id="reading-passage" style="font-size:0.92rem; margin:0 0 8px;"></p>
+              <p id="reading-zh" style="font-size:0.85rem; color:var(--muted); margin:0;"></p>
             </div>
             <h3 style="margin:0 0 10px; font-size:0.96rem;">🎧 每日 5 題生活聽力測驗（點擊播放題目語音）</h3>
-            <div id="listening-quiz-list">
-    <div class="quiz-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <strong>聽力第 1 題：What does the speaker ask to verify?</strong>
-        <button class="btn btn-sm btn-primary" onclick="speakText('Could you verify the itinerary before we depart tomorrow morning?', 'en-US', 0.95)">▶️ 播放題目</button>
-      </div>
-      <div class="quiz-opts">
-        <button class="opt-btn" onclick="checkQuiz(this, 'true')">The travel itinerary</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">The lunch menu</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">The guitar amp</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">The gym membership</button>
-      </div>
-    </div>
-  
-    <div class="quiz-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <strong>聽力第 2 題：Why should receipts be submitted by Friday?</strong>
-        <button class="btn btn-sm btn-primary" onclick="speakText('Please submit your receipts by Friday so accounting can reimburse your travel costs.', 'en-US', 0.95)">▶️ 播放題目</button>
-      </div>
-      <div class="quiz-opts">
-        <button class="opt-btn" onclick="checkQuiz(this, 'false')">To cancel a trip</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">To get reimbursed for expenses</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">To book a hotel</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">To order supplies</button>
-      </div>
-    </div>
-  
-    <div class="quiz-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <strong>聽力第 3 題：Who needs to attend the safety training?</strong>
-        <button class="btn btn-sm btn-primary" onclick="speakText('Safety training is mandatory for every team member starting next week.', 'en-US', 0.95)">▶️ 播放題目</button>
-      </div>
-      <div class="quiz-opts">
-        <button class="opt-btn" onclick="checkQuiz(this, 'false')">Only managers</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">All team members</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">New visitors</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">Part-time vendors</button>
-      </div>
-    </div>
-  
-    <div class="quiz-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <strong>聽力第 4 題：What problem was found?</strong>
-        <button class="btn btn-sm btn-primary" onclick="speakText('We noticed a small discrepancy between the invoice and the purchase order.', 'en-US', 0.95)">▶️ 播放題目</button>
-      </div>
-      <div class="quiz-opts">
-        <button class="opt-btn" onclick="checkQuiz(this, 'false')">A shipping delay</button><button class="opt-btn" onclick="checkQuiz(this, 'true')">A discrepancy in figures</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">A missing signature</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">A broken machine</button>
-      </div>
-    </div>
-  
-    <div class="quiz-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <strong>聽力第 5 題：What is included for hotel guests?</strong>
-        <button class="btn btn-sm btn-primary" onclick="speakText('The hotel provides complimentary breakfast and gym access to all guests.', 'en-US', 0.95)">▶️ 播放題目</button>
-      </div>
-      <div class="quiz-opts">
-        <button class="opt-btn" onclick="checkQuiz(this, 'true')">Free breakfast and gym access</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">Free airport taxi</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">Free concert tickets</button><button class="opt-btn" onclick="checkQuiz(this, 'false')">Free laundry service</button>
-      </div>
-    </div>
-  </div>
+            <div id="listening-quiz-list"></div>
           </div>
         </div>
       </div>
@@ -1129,8 +575,8 @@ document.addEventListener('click',function(event){
             <div class="progress-wrap"><div class="progress-bar" id="ib-f-bar" style="width:0%"></div></div>
           </div>
           <div class="input-group" style="margin-top:14px;">
-            <input type="number" step="0.1" id="in-muscle" placeholder="最新骨骼肌(kg)" style="width:135px;">
-            <input type="number" step="0.1" id="in-fat" placeholder="最新體脂(%)" style="width:125px;">
+            <input type="number" step="0.1" id="in-muscle" placeholder="最新骨骼肌(kg)" style="width:135px;" />
+            <input type="number" step="0.1" id="in-fat" placeholder="最新體脂(%)" style="width:125px;" />
             <button class="btn btn-primary" onclick="saveInbodyStats()">更新 InBody</button>
           </div>
         </div>
@@ -1141,7 +587,7 @@ document.addEventListener('click',function(event){
             <span class="badge badge-orange" id="weight-diff-badge">較昨日 --</span>
           </div>
           <div class="input-group">
-            <input type="number" step="0.1" id="daily-weight-input" placeholder="輸入今日體重 (kg)，如 74.8" style="flex:1;" onkeydown="if(event.key==='Enter') logDailyWeight()">
+            <input type="number" step="0.1" id="daily-weight-input" placeholder="輸入今日體重 (kg)，如 74.8" style="flex:1;" onkeydown="if(event.key==='Enter') logDailyWeight()" />
             <button class="btn btn-green" onclick="logDailyWeight()">記錄今日體重</button>
           </div>
           <div class="stat-row" style="margin-top:12px;">
@@ -1154,12 +600,12 @@ document.addEventListener('click',function(event){
               <div class="stat-lbl">近 7 筆平均 (kg)</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val" id="stat-left-w">5.5 kg</div>
+              <div class="stat-val" id="stat-left-w">5.5</div>
               <div class="stat-lbl">距 70kg 還差</div>
             </div>
           </div>
           <div style="margin-top:12px;">
-            <canvas id="weight-chart" width="1200" height="570"></canvas>
+            <canvas id="weight-chart"></canvas>
           </div>
         </div>
 
@@ -1188,7 +634,7 @@ document.addEventListener('click',function(event){
               </ul>
             </div>
             <div class="col-4" style="background:var(--bg); padding:12px; border-radius:14px;">
-              <strong>Day C｜腿 &amp; 核心有氧</strong>
+              <strong>Day C｜腿 & 核心有氧</strong>
               <ul style="margin:6px 0 0; padding-left:18px; font-size:0.86rem;">
                 <li>腿推機 4 組 × 12 下</li>
                 <li>坐姿腿屈伸 / 腿後勾 各 3 組</li>
@@ -1227,7 +673,7 @@ document.addEventListener('click',function(event){
           </div>
           <div style="display:flex; align-items:center; gap:10px; margin:14px 0;">
             <button class="btn btn-sm" onclick="changeBpm(-5)">-5</button>
-            <input type="range" min="40" max="220" value="90" id="bpm-slider" style="flex:1;" oninput="setBpm(this.value)">
+            <input type="range" min="40" max="220" value="90" id="bpm-slider" style="flex:1;" oninput="setBpm(this.value)" />
             <button class="btn btn-sm" onclick="changeBpm(5)">+5</button>
           </div>
           <div style="display:flex; justify-content:center; gap:8px;">
@@ -1239,48 +685,9 @@ document.addEventListener('click',function(event){
         <div class="card col-12">
           <div class="card-header">
             <h2 class="card-title">🎶 目標曲目熟練度與突破日誌</h2>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="new-song-input" placeholder="新曲目名稱（如：群青）" style="width:180px;">
-              <button class="btn btn-sm btn-primary" onclick="addGuitarSong()">＋ 新增曲目</button>
-            </div>
+            <button class="btn btn-sm btn-primary" onclick="addGuitarSong()">＋ 新增曲目</button>
           </div>
-          <div id="guitar-songs-list">
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <strong>Yuuri - ドライフラワー (Dry Flower)</strong>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="badge badge-purple">65%</span>
-          <button class="btn btn-sm" onclick="removeGuitarSong(0)">刪除</button>
-        </div>
-      </div>
-      <input type="range" min="0" max="100" value="65" style="width:100%; margin:8px 0;" onchange="updateSongPct(0, this.value)">
-      <input type="text" value="副歌推弦音準與悶音節奏穩定中" style="width:100%; font-size:0.84rem;" onchange="updateSongNote(0, this.value)">
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <strong>Official髭男dism - Pretender</strong>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="badge badge-purple">50%</span>
-          <button class="btn btn-sm" onclick="removeGuitarSong(1)">刪除</button>
-        </div>
-      </div>
-      <input type="range" min="0" max="100" value="50" style="width:100%; margin:8px 0;" onchange="updateSongPct(1, this.value)">
-      <input type="text" value="間奏切分音與乾淨清音分解和弦" style="width:100%; font-size:0.84rem;" onchange="updateSongNote(1, this.value)">
-    </div>
-  
-    <div class="vocab-card">
-      <div class="vocab-top">
-        <strong>洪佩瑜 - 再見的時候</strong>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="badge badge-purple">70%</span>
-          <button class="btn btn-sm" onclick="removeGuitarSong(2)">刪除</button>
-        </div>
-      </div>
-      <input type="range" min="0" max="100" value="70" style="width:100%; margin:8px 0;" onchange="updateSongPct(2, this.value)">
-      <input type="text" value="Capo 2 指彈過門與動態強弱控制" style="width:100%; font-size:0.84rem;" onchange="updateSongNote(2, this.value)">
-    </div>
-  </div>
+          <div id="guitar-songs-list"></div>
         </div>
       </div>
     </section>
@@ -1288,21 +695,21 @@ document.addEventListener('click',function(event){
 </div>
 
 <!-- Floating Assistant Button -->
-<button class="assistant-fab" onclick="openModal('assistant-modal')">🤖 訓練小助理</button>
+<button class="assistant-fab" onclick="openModal('assistant-modal')"><img id="fab-avatar" src="data:image/jpeg;base64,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" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #FFF;" /> <span id="fab-name">娜是恐龍</span></button>
 
 <!-- Assistant Modal -->
 <div class="modal-backdrop" id="assistant-modal" onclick="if(event.target===this)closeModal('assistant-modal')">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title">🤖 2027變強訓練小助理</h3>
+      <h3 class="card-title" style="display:flex;align-items:center;gap:8px;"><img id="modal-avatar" src="data:image/jpeg;base64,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" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--border);" /> <span id="modal-assistant-name">娜是恐龍</span></h3>
       <button class="btn btn-sm" onclick="closeModal('assistant-modal')">✕</button>
     </div>
     <p style="font-size:0.82rem; color:var(--muted); margin:0;">可用自然語言直接更新體重、勾選今日任務或查詢進度：</p>
     <div class="chat-log" id="chat-log">
-      <div class="msg bot">嗨 Andy！今天想更新什麼？試試輸入「體重 74.8」、「完成N1」、「完成多益」、「完成吉他」或「今日狀況」。</div>
+      <div class="msg bot">嗨 Andy！我是娜是恐龍 🦖 今天想更新什麼？試試輸入「體重 74.8」、「完成單字」、「完成吉他」或「今日狀況」。</div>
     </div>
     <div class="input-group">
-      <input type="text" id="chat-input" placeholder="輸入指令..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()">
+      <input type="text" id="chat-input" placeholder="輸入指令..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
       <button class="btn btn-primary" onclick="sendChat()">送出</button>
     </div>
   </div>
@@ -1312,11 +719,11 @@ document.addEventListener('click',function(event){
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeModal('sync-modal')">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title">🔄 跨裝置同步碼 &amp; JSON 備份</h3>
+      <h3 class="card-title">🔄 跨裝置同步碼 & JSON 備份</h3>
       <button class="btn btn-sm" onclick="closeModal('sync-modal')">✕</button>
     </div>
     <p style="font-size:0.84rem; color:var(--muted);">資料自動儲存在目前瀏覽器中。若要在電腦與手機之間同步，可複製下方同步碼貼到另一台裝置：</p>
-    <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
       <button class="btn btn-primary" onclick="copySyncCode()">📋 複製一鍵同步碼</button>
       <button class="btn" onclick="exportJsonFile()">💾 下載 .json 備份</button>
     </div>
@@ -1334,11 +741,18 @@ document.addEventListener('click',function(event){
       <h3 class="card-title">🎨 自訂背景圖片</h3>
       <button class="btn btn-sm" onclick="closeModal('theme-modal')">✕</button>
     </div>
-    <p style="font-size:0.84rem; color:var(--muted);">選擇一張照片設為儀表板背景（僅存於本機瀏覽器）：</p>
-    <input type="file" accept="image/*" onchange="uploadBgImage(event)">
-    <div style="margin-top:12px;">
+    <p style="font-size:0.84rem; color:var(--muted);">1. 儀表板背景圖片（僅存於本機瀏覽器）：</p>
+    <input type="file" accept="image/*" onchange="uploadBgImage(event)" />
+    <div style="margin-top:8px; margin-bottom:14px;">
       <button class="btn btn-sm" onclick="clearBgImage()">恢復預設米杏底色</button>
     </div>
+    <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+    <p style="font-size:0.84rem; color:var(--muted);">2. 自訂小助理名稱與大頭貼（目前預設：娜是恐龍）：</p>
+    <div class="input-group" style="margin-bottom:8px;">
+      <input type="text" id="custom-assistant-name" placeholder="輸入新名稱..." style="flex:1;" />
+      <button class="btn btn-sm btn-primary" onclick="saveAssistantProfile()">儲存名稱</button>
+    </div>
+    <input type="file" accept="image/*" onchange="uploadAssistantAvatar(event)" />
   </div>
 </div>
 
@@ -1350,7 +764,7 @@ document.addEventListener('click',function(event){
       <button class="btn btn-sm" onclick="closeModal('vocab-pack-modal')">✕</button>
     </div>
     <p style="font-size:0.84rem; color:var(--muted);">目前內建完整 30 天（900 字）。未來要擴充第 2～6 個月題庫時，可在此貼入 JSON 單字包接續在 Day 31 之後：</p>
-    <textarea id="vocab-pack-input" rows="5" style="width:100%;" placeholder="[{&quot;day&quot;:31,&quot;n1&quot;:[...],&quot;toeic&quot;:[...]}]"></textarea>
+    <textarea id="vocab-pack-input" rows="5" style="width:100%;" placeholder='[{"day":31,"n1":[...],"toeic":[...]}]'></textarea>
     <div style="margin-top:8px; display:flex; justify-content:flex-end;">
       <button class="btn btn-primary" onclick="importVocabPack()">匯入單字包</button>
     </div>
@@ -1369,16 +783,6 @@ document.addEventListener('click',function(event){
 </div>
 
 <script>
-// Toast Notification Helper (replaces alert/confirm)
-function showToast(msg) {
-  const el = document.getElementById('toast-banner');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-}
-
-// PWA Icon & Manifest Injection
 (function setupPWA(){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#D97742"/><text x="90" y="102" font-size="64" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold">2027</text><text x="90" y="140" font-size="22" text-anchor="middle" fill="#FCECE3" font-family="sans-serif">變強訓練</text></svg>`;
   const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
@@ -1540,6 +944,16 @@ function saveState() {
 
 function renderAll() {
   document.body.style.backgroundImage = appState.bgImage ? `url(${appState.bgImage})` : 'none';
+  const aName = appState.assistantName || '娜是恐龍';
+  const aAvatar = appState.assistantAvatar || 'data:image/jpeg;base64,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';
+  const fabNameEl = document.getElementById('fab-name');
+  const modalNameEl = document.getElementById('modal-assistant-name');
+  const fabAvEl = document.getElementById('fab-avatar');
+  const modalAvEl = document.getElementById('modal-avatar');
+  if (fabNameEl) fabNameEl.textContent = aName;
+  if (modalNameEl) modalNameEl.textContent = aName;
+  if (fabAvEl) fabAvEl.src = aAvatar;
+  if (modalAvEl) modalAvEl.src = aAvatar;
 
   const today = new Date(appState.activeDate);
   const toeicTarget = new Date('2027-04-18');
@@ -1657,7 +1071,7 @@ function renderVocabSection() {
   document.getElementById('reading-zh').textContent = dayObj.readingZh;
   document.getElementById('listening-quiz-list').innerHTML = dayObj.listening.map((lItem, idx) => `
     <div class="quiz-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong>聽力第 ${idx + 1} 題：${lItem.q}</strong>
         <button class="btn btn-sm btn-primary" onclick="speakText('${lItem.audio.replace(/'/g, "\\'")}', 'en-US', 0.95)">▶️ 播放題目</button>
       </div>
@@ -1692,7 +1106,7 @@ function switchLangSub(sub) {
 }
 
 function speakText(text, lang, rate) {
-  if (!('speechSynthesis' in window)) return showToast('此瀏覽器不支援語音朗讀');
+  if (!('speechSynthesis' in window)) return alert('此瀏覽器不支援語音朗讀');
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang;
@@ -1702,7 +1116,7 @@ function speakText(text, lang, rate) {
 
 function logDailyWeight() {
   const val = parseFloat(document.getElementById('daily-weight-input').value);
-  if (!val || val < 30 || val > 200) return showToast('請輸入有效的體重數字');
+  if (!val || val < 30 || val > 200) return alert('請輸入有效的體重數字');
   const todayStr = appState.activeDate;
   const idx = appState.weights.findIndex(w => w.date === todayStr);
   if (idx >= 0) appState.weights[idx].val = val;
@@ -1711,7 +1125,6 @@ function logDailyWeight() {
   appState.tasks.weight = true;
   document.getElementById('daily-weight-input').value = '';
   saveState();
-  showToast(`已記錄今日空腹體重 ${val} kg`);
 }
 
 function saveInbodyStats() {
@@ -1722,7 +1135,6 @@ function saveInbodyStats() {
   document.getElementById('in-muscle').value = '';
   document.getElementById('in-fat').value = '';
   saveState();
-  showToast('已更新最新 InBody 數據');
 }
 
 function drawWeightChart() {
@@ -1794,7 +1206,7 @@ function startGuitarTimer() {
       pauseGuitarTimer();
       appState.tasks.guitar = true;
       saveState();
-      showToast('🎉 完成 30 分鐘電吉他練習！已自動打卡');
+      alert('🎉 恭喜完成今日 30 分鐘電吉他練習！已自動勾選今日任務。');
     }
   }, 1000);
 }
@@ -1860,20 +1272,14 @@ function renderGuitarSongs() {
 function updateSongPct(idx, val) { appState.songs[idx].pct = parseInt(val, 10); saveState(); }
 function updateSongNote(idx, val) { appState.songs[idx].note = val; saveState(); }
 function addGuitarSong() {
-  const inp = document.getElementById('new-song-input');
-  const t = inp.value.trim();
-  if (!t) return showToast('請先輸入曲目名稱');
-  appState.songs.push({ id: Date.now(), title: t, pct: 10, note: '分段視譜與節奏拆解' });
-  inp.value = '';
-  saveState();
-  showToast(`已新增曲目：${t}`);
+  const t = prompt('輸入新練曲目名稱（例如：YOASOBI - 群青）：');
+  if (t) { appState.songs.push({ id: Date.now(), title: t, pct: 10, note: '分段視譜與節奏拆解' }); saveState(); }
 }
 function removeGuitarSong(idx) { appState.songs.splice(idx, 1); saveState(); }
 
 function saveDailyNote() {
   appState.notes[appState.activeDate] = document.getElementById('daily-note').value;
   saveState();
-  showToast('今日複盤筆記已儲存');
 }
 
 function switchTab(tabId, btn) {
@@ -1903,7 +1309,7 @@ function handleAssistantCommand(rawText) {
     const val = parseFloat(wMatch[1]);
     document.getElementById('daily-weight-input').value = val;
     logDailyWeight();
-    return `✅ 已幫你登錄今日空腹體重 ${val} kg，並自動勾選體重追蹤任務！`;
+    return `✅ 已幫你登錄今日空腹體重 **${val} kg**，並自動勾選體重追蹤任務！`;
   }
   if (text.includes('完成吉他') || text.includes('吉他完成')) {
     appState.tasks.guitar = true; saveState();
@@ -1925,7 +1331,7 @@ function handleAssistantCommand(rawText) {
 function runQuickCmd() {
   const inp = document.getElementById('quick-cmd');
   const reply = handleAssistantCommand(inp.value);
-  if (reply) { showToast(reply); inp.value = ''; }
+  if (reply) { alert(reply.replace(/\*\*/g, '')); inp.value = ''; }
 }
 
 function sendChat() {
@@ -1942,11 +1348,9 @@ function sendChat() {
 
 function copySyncCode() {
   const code = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
-  const box = document.getElementById('sync-code-box');
-  box.value = code;
-  box.select();
-  document.execCommand('copy');
-  showToast('✅ 一鍵同步碼已複製！貼到另一台裝置還原即可');
+  document.getElementById('sync-code-box').value = code;
+  navigator.clipboard?.writeText(code);
+  alert('✅ 一鍵同步碼已產生並複製！貼到另一台裝置還原即可。');
 }
 function restoreSyncCode() {
   try {
@@ -1956,10 +1360,10 @@ function restoreSyncCode() {
       appState = parsed;
       CURRICULUM = build30DaysCurriculum(appState.customPacks || []);
       saveState();
-      showToast('🎉 同步還原成功！');
+      alert('🎉 同步還原成功！');
       closeModal('sync-modal');
     }
-  } catch (e) { showToast('同步碼格式不正確，請確認完整貼上'); }
+  } catch (e) { alert('同步碼格式不正確，請確認完整貼上。'); }
 }
 function exportJsonFile() {
   const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
@@ -1980,10 +1384,21 @@ function uploadBgImage(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => { appState.bgImage = reader.result; saveState(); showToast('已套用自訂背景圖'); };
+  reader.onload = () => { appState.bgImage = reader.result; saveState(); };
   reader.readAsDataURL(file);
 }
-function clearBgImage() { appState.bgImage = ''; saveState(); showToast('已恢復預設米杏底色'); }
+function clearBgImage() { appState.bgImage = ''; saveState(); }
+function saveAssistantProfile() {
+  const val = document.getElementById('custom-assistant-name').value.trim();
+  if (val) { appState.assistantName = val; saveState(); alert('✅ 小助理名稱已更新為：' + val); }
+}
+function uploadAssistantAvatar(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { appState.assistantAvatar = reader.result; saveState(); alert('✅ 小助理頭像已更新！'); };
+  reader.readAsDataURL(file);
+}
 function importVocabPack() {
   try {
     const arr = JSON.parse(document.getElementById('vocab-pack-input').value);
@@ -1991,19 +1406,13 @@ function importVocabPack() {
       appState.customPacks = [...(appState.customPacks || []), ...arr];
       CURRICULUM = build30DaysCurriculum(appState.customPacks);
       saveState();
-      showToast(`✅ 成功匯入 ${arr.length} 天擴充單字包！`);
+      alert(`✅ 成功匯入 ${arr.length} 天擴充單字包！`);
       closeModal('vocab-pack-modal');
     }
-  } catch (e) { showToast('JSON 格式錯誤，請檢查括號是否完整'); }
+  } catch (e) { alert('JSON 格式錯誤，請檢查括號是否完整。'); }
 }
 
-window.addEventListener('resize', () => {
-  if (document.getElementById('tab-inbody').classList.contains('active')) drawWeightChart();
-});
-
-window.onload = function() {
-  renderAll();
-};
+renderAll();
 </script>
-
-</body></html>
+</body>
+</html>
