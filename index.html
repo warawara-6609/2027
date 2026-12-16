@@ -915,7 +915,26 @@ function getFullCurriculum(customPacks = []) {
 function getTrainingDateStr() {
   const now = new Date();
   const shifted = new Date(now.getTime() - (9 * 60 + 30) * 60 * 1000);
-  return shifted.toISOString().slice(0, 10);
+  const y = shifted.getFullYear();
+  const m = String(shifted.getMonth() + 1).padStart(2, '0');
+  const d = String(shifted.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function checkRollover() {
+  const currentTrainingDate = getTrainingDateStr();
+  if (appState && appState.activeDate !== currentTrainingDate) {
+    const totalDays = CURRICULUM.length;
+    appState.history[appState.activeDate] = {
+      tasks: { ...appState.tasks },
+      note: appState.notes[appState.activeDate] || ''
+    };
+    appState.activeDate = currentTrainingDate;
+    appState.tasks = { n1: false, toeic: false, weight: false, guitar: false };
+    const diffDays = Math.max(1, Math.floor((new Date(currentTrainingDate) - new Date(appState.startDate)) / 86400000) + 1);
+    appState.selectedVocabDay = ((diffDays - 1) % totalDays) + 1;
+    saveState();
+  }
 }
 
 function loadState() {
@@ -1546,7 +1565,28 @@ function importVocabPack() {
   } catch (e) { alert('JSON 格式錯誤，請檢查括號是否完整。'); }
 }
 
-renderAll();
+window.onerror = function(msg, url, line) {
+  console.error('Dashboard error:', msg, line);
+};
+function initApp() {
+  try {
+    checkRollover();
+    renderAll();
+  } catch (e) {
+    console.error('Init error, resetting corrupted state:', e);
+    localStorage.removeItem(STORAGE_KEY);
+    appState = loadState();
+    CURRICULUM = getFullCurriculum(appState.customPacks || []);
+    renderAll();
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+setInterval(checkRollover, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRollover(); });
 </script>
 </body>
 </html>
